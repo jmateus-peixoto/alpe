@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="148" viewBox="16 16 530 148" role="img" aria-labelledby="title">
+  <title id="title">Camila Rocha Personal</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="90" cy="90" r="62" stroke="#FFFFFF" stroke-width="8"/>
+    <path d="M112 64a36 36 0 1 0 0 52" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M82 125V56h22a23 23 0 0 1 0 46H82m20 0 31 23" stroke="#FFFFFF" stroke-width="9"/>
+    <path d="M43 126 137 55" stroke="#8B5CF6" stroke-width="8"/>
+  </g>
+  <text x="184" y="90" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="1">CAMILA ROCHA</text>
+  <path d="M187 112h72" stroke="#F5C451" stroke-width="7" stroke-linecap="round"/>
+  <text x="187" y="145" fill="#F5C451" font-family="Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="4">PERSONAL TRAINER</text>
+</svg>

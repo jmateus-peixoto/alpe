@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">Símbolo Camila Rocha Personal</title>
+  <circle cx="90" cy="90" r="68" fill="#29154A"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 58a42 42 0 1 0 0 64" stroke="#FFFFFF" stroke-width="14"/>
+    <path d="M78 136V45h30a30 30 0 0 1 0 60H78m27 0 39 31" stroke="#FFFFFF" stroke-width="11"/>
+    <path d="M50 135 145 45" stroke="#8B5CF6" stroke-width="9"/>
+  </g>
+</svg>
