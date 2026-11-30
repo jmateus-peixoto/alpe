@@ -284,7 +284,7 @@ select,.filter-select{appearance:none;-webkit-appearance:none;padding-right:42px
 .theme-dark .login-card p,.theme-dark .login-card .login-note{color:#aaa}
 .theme-dark .login-card .field input{background:#222;color:#f4f4f4;border-color:#444}
 .top-avatar{border:0;cursor:pointer}
-@media(max-width:760px){.coach-mobile-nav{grid-template-columns:repeat(8,minmax(0,1fr))}.coach-mobile-nav button small{font-size:8px}}
+@media(max-width:760px){.coach-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.coach-mobile-nav button small{font-size:8px}}
 
 /* Financeiro, cobranças e configuração Pix do personal. */
 .finance-month-picker{display:flex;align-items:center;gap:7px}

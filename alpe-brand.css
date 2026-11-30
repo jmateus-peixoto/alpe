@@ -262,9 +262,9 @@ details>summary::-webkit-details-marker{display:none}
   .toast {bottom:calc(var(--mobile-tabs) + var(--safe-bottom) + 8px)}
 }
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px) {
-  :root {--mobile-tabs:52px}
-  .coach-mobile-nav {grid-template-columns:repeat(8,minmax(0,1fr))}
-  .bottom-nav {padding-inline:4px}
+  :root {--mobile-tabs:58px}
+  .coach-mobile-nav {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .student-header {padding-inline:max(20px,var(--safe-left)) max(20px,var(--safe-right))}
 }
 @media (display-mode:standalone) {
   body::before {
@@ -316,3 +316,17 @@ details>summary::-webkit-details-marker{display:none}
 .login-error {color: #a52c39; font-size: 0.875rem;}
 .theme-dark .login-error {color: #ffacb3;}
 .login-card button:focus-visible {outline: 2px solid currentColor; outline-offset: 2px;}
+
+.more-nav-dialog {
+  width:min(340px,calc(100% - 32px)); max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+  padding:20px; border:1px solid var(--line); border-radius:16px;
+  margin:auto; background:var(--surface); color:var(--ink);
+}
+.more-nav-dialog::backdrop {background:rgb(0 0 0 / 48%)}
+.more-nav-dialog [data-more-page] {
+  display:flex; align-items:center; gap:12px; width:100%; min-height:44px;
+  border:0; border-bottom:1px solid var(--line); background:transparent;
+  color:inherit; text-align:left; font:inherit;
+}
+.more-nav-dialog [aria-current=page] {font-weight:700}
+.coach-mobile-nav button small {font-size:11px}
