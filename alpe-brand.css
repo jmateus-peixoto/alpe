@@ -123,7 +123,7 @@ details>summary::-webkit-details-marker{display:none}
 .brand-mark.custom-brand-logo {background:transparent;border-radius:0}
 .brand-mark.custom-logo-light-backplate {background:white}
 .sidebar {color:var(--on-secondary)}
-.sidebar .nav-item:not(.active),.sidebar .nav-label,.sidebar .coach-role,.sidebar .brand-signature {color:color-mix(in srgb,var(--on-secondary) 78%,var(--nav))}
+.sidebar .nav-item:not(.active),.sidebar .nav-label,.sidebar .coach-role,.sidebar .brand-signature {color:var(--on-secondary)}
 .student-mini-preview .mini-student-today,.student-mini-preview.preview-dark .mini-student-today {background:var(--live-secondary);color:var(--live-on-secondary)}
 .mini-student-today :is(p,.mini-today-label,.mini-today-meta) {color:inherit}
 .today-card,.today-card :is(.today-label,p,.today-meta) {color:var(--on-secondary)}
