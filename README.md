@@ -21,7 +21,7 @@ Abra a demonstração por HTTPS. No iPhone, use **Compartilhar → Adicionar à 
 
 ## Treino e acompanhamento
 
-No primeiro acesso, o aluno preenche a anamnese. No **Perfil**, pode rever e compartilhar as respostas e consultar a estimativa de água com base no último peso informado. Use dados fictícios na apresentação.
+No primeiro acesso, o aluno preenche a **Avaliação Padrão**, com 20 perguntas em cinco etapas. Em **Alunos → Modelos de anamnese**, o personal pode criar um modelo em branco, personalizar uma cópia ou escolher o padrão dos próximos acessos. No cadastro do aluno, também pode escolher um modelo individual. Anamneses já respondidas preservam as perguntas originais. No **Perfil**, o aluno pode rever e compartilhar as respostas e consultar a estimativa de água com base no último peso informado. Use dados fictícios na apresentação.
 
 Durante o treino, deslize os cartões para os lados ou use as setas e os indicadores. O cronômetro inicia o descanso, **Registrar séries** abre as cargas e repetições e o balão de conversa abre o feedback. **Finalizar exercício** avança para o próximo pendente. A seta do cabeçalho permite voltar ao aplicativo. **Continuar treino** recupera o exercício, as séries e os valores digitados neste navegador. A duração exibida é a estimativa cadastrada pelo personal.
 

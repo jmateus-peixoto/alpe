@@ -1,5 +1,5 @@
 // The prototype shares these records between the two views in the same browser.
-const defaultIntakeSteps = [
+const legacyIntakeSteps = [
   {title:'Objetivo', questions:[{key:'goal', label:'O que você quer alcançar com os treinos?', required:true}]},
   {title:'Rotina', questions:[
     {key:'routine', label:'Como é sua rotina de atividade física?'},
@@ -12,9 +12,60 @@ const defaultIntakeSteps = [
   ]}
 ];
 
+const standardIntake = {id:'standard', name:'Avaliação Padrão', steps:[
+  {title:'Identificação e treino', questions:[
+    {key:'fullName', label:'Qual é o seu nome completo?', type:'short', required:true},
+    {key:'goal', label:'Qual é o seu objetivo?', required:true},
+    {key:'availability', label:'Quantos dias você tem disponíveis para treinar e quais são eles?'},
+    {key:'minutes', label:'Quantos minutos você tem disponíveis para cada dia de treino?', type:'integer'}
+  ]},
+  {title:'Medidas', questions:[
+    {key:'age', label:'Qual é a sua idade em anos?', type:'integer'},
+    {key:'height', label:'Qual é a sua altura em cm?', type:'decimal'},
+    {key:'weight', label:'Qual é o seu peso em kg?', type:'weight'},
+    {key:'clothingSize', label:'Qual é o seu manequim?', type:'short'}
+  ]},
+  {title:'Rotina e saúde', questions:[
+    {key:'routine', label:'Você pratica atividade física? Se sim, há quanto tempo?'},
+    {key:'health', label:'Você tem algum problema de saúde ou usa algum medicamento? Se sim, informe qual.'},
+    {key:'nutrition', label:'Você faz acompanhamento nutricional?', type:'yesNo'},
+    {key:'limitations', label:'Você tem alguma lesão ou limitação? Se sim, qual?'}
+  ]},
+  {title:'Atividade física', questions:[
+    {key:'heart', label:'Algum médico já disse que você tem um problema no coração e recomendou que faça atividade física somente sob supervisão médica?', type:'yesNo'},
+    {key:'chestExercise', label:'Você sente dor no peito ao praticar atividade física?', type:'yesNo'},
+    {key:'chestMonth', label:'Você sentiu dor no peito no último mês?', type:'yesNo'},
+    {key:'dizziness', label:'Você tende a perder a consciência ou cair por tontura ou desmaio?', type:'yesNo'},
+    {key:'boneMuscle', label:'Você tem algum problema ósseo ou muscular que poderia piorar com a prática de atividade física?', type:'yesNo'},
+    {key:'heartMedication', label:'Algum médico já recomendou medicamentos para sua pressão arterial, circulação ou coração?', type:'yesNo'},
+    {key:'otherRestriction', label:'Por experiência própria ou orientação médica, você conhece outra razão física que impeça a prática de atividade física sem supervisão médica?', type:'yesNo'}
+  ]},
+  {title:'Confirmação', questions:[
+    {key:'acknowledgment', label:'Você está ciente das informações fornecidas e concorda em receber o acompanhamento de treino pelo aplicativo?', type:'yesNo', required:true}
+  ]}
+]};
+
+function intakeModels() {
+  const custom=data.intakeLibrary?.models ?? (data.intakeTemplate
+    ? [{id:'previous',name:'Meu modelo anterior',steps:data.intakeTemplate}] : []);
+  return [standardIntake,...custom];
+}
+
+function selectedIntakeModel(student) {
+  const models=intakeModels();
+  return models.find(model=>model.id===student?.intakeModelId)
+    || models.find(model=>model.id===data.intakeLibrary?.activeId) || standardIntake;
+}
+
 function intakeStepsFor(student) {
-  // Older completed intakes predate template snapshots and used the default questions.
-  return student.intake ? student.intake.steps || defaultIntakeSteps : data.intakeTemplate || defaultIntakeSteps;
+  return student.intake ? student.intake.steps || legacyIntakeSteps : selectedIntakeModel(student).steps;
+}
+
+function intakeModelField(student) {
+  if(student?.intake)return '';
+  return `<div class="field"><label for="student-intake-model">Anamnese do primeiro acesso</label>
+    <select id="student-intake-model" name="intakeModelId"><option value="">Usar padrão atual · ${esc(selectedIntakeModel().name)}</option>
+    ${intakeModels().map(model=>`<option value="${esc(model.id)}" ${model.id===student?.intakeModelId?'selected':''}>${esc(model.name)}</option>`).join('')}</select></div>`;
 }
 
 function whatsappExport(text, label) {
@@ -39,10 +90,16 @@ function intakeForm(student) {
   const indicators = intakeSteps.map((step,i)=>`<li><span class="intake-number" aria-hidden="true">${i+1}</span>${esc(step.title)}</li>`);
   const panels = intakeSteps.map((step,i)=>{
     const fields=step.questions.map(({key,label,type,required})=>{
-      const value=answers[key] ?? (key==='goal' ? student.goal || '' : '');
-      const input=type==='weight'
-        ? `<input id="intake-weight" name="weight" type="number" inputmode="decimal" min="1" max="600" step="0.1" ${required?'required':''} value="${esc(value)}">`
-        : `<textarea id="intake-${key}" name="${key}" maxlength="1000" ${required?'required':''}>${esc(value)}</textarea>`;
+      const value=answers[key] ?? ({fullName:student.name,goal:student.goal}[key] || '');
+      const attrs=`id="intake-${key}" name="${key}" ${required?'required':''}`;
+      let input;
+      if(type==='yesNo')input=`<select ${attrs}><option value="">Selecione</option>${['Sim','Não'].map(choice=>`<option ${value===choice?'selected':''}>${choice}</option>`).join('')}</select>`;
+      else if(type==='short')input=`<input ${attrs} maxlength="240" value="${esc(value)}">`;
+      else if(['weight','integer','decimal'].includes(type)){
+        const minimum=['age','height','minutes'].includes(key)?'min="1"':'';
+        const limits=type==='weight'?'min="1" max="600" step="0.1"':`${minimum} step="${type==='integer'?'1':'any'}"`;
+        input=`<input ${attrs} type="number" inputmode="${type==='integer'?'numeric':'decimal'}" ${limits} value="${esc(value)}">`;
+      } else input=`<textarea ${attrs} maxlength="1000">${esc(value)}</textarea>`;
       return `<div class="field"><label for="intake-${key}">${esc(label)}${required?'':' (opcional)'}</label>${input}</div>`;
     });
     return `<fieldset aria-label="${esc(step.title)}" ${i?'hidden disabled':''}>${fields.join('')}</fieldset>`;
@@ -87,7 +144,8 @@ function wireIntake(form,student) {
     panels.forEach(panel=>panel.disabled=false);
     const answers=Object.fromEntries(new FormData(form));
     const previous=student.intake;
-    student.intake={...answers,steps:structuredClone(intakeSteps),updated:localDateKey()};
+    const modelName=previous ? previous.modelName : selectedIntakeModel(student).name;
+    student.intake={...answers,modelName,steps:structuredClone(intakeSteps),updated:localDateKey()};
     try{save();}catch{student.intake=previous;showStep(current,false);toast('Não foi possível salvar a anamnese neste aparelho.');return;}
     closeModal();render();toast('Anamnese salva');
   };
@@ -95,7 +153,7 @@ function wireIntake(form,student) {
 
 function firstIntake(student) {
   root.innerHTML = `<main class="intake-welcome panel"><div class="brand">${brandMark(studentTheme(student.id))}</div>
-  <h1>Sua anamnese</h1><p>Conte ao seu personal sobre sua rotina antes de começar. Você pode rever as respostas no seu perfil.</p>
+  <h1>${esc(selectedIntakeModel(student).name)}</h1><p>Responda à anamnese antes de começar. Você pode rever as respostas no seu perfil.</p>
   ${intakeForm(student)}<button class="text-link" data-leave-intake>Sair da conta</button></main>`;
   wireIntake(root.querySelector('[data-intake-form]'),student);
   root.querySelector('[data-leave-intake]').onclick = signOut;
@@ -105,8 +163,8 @@ function intakeCard(student, editable=false) {
   const answers = student.intake;
   const rows = intakeStepsFor(student).flatMap(step=>step.questions);
   if (!answers) return `<section class="panel care-card"><h3>Anamnese</h3><p>Aguardando o primeiro acesso do aluno.</p></section>`;
-  const text = ['Anamnese · '+student.name,...rows.filter(({key})=>answers[key]).map(({key,label})=>label+' — '+answers[key])];
-  return `<details class="panel care-card"><summary>Anamnese · ${formatDate(answers.updated)}</summary><dl>
+  const text = ['Anamnese · '+student.name,answers.modelName,...rows.filter(({key})=>answers[key]).map(({key,label})=>label+' — '+answers[key])].filter(Boolean);
+  return `<details class="panel care-card"><summary>Anamnese · ${formatDate(answers.updated)}</summary>${answers.modelName?`<h3>${esc(answers.modelName)}</h3>`:''}<dl>
    ${rows.map(({key,label})=>`<dt>${esc(label)}</dt><dd>${esc(answers[key]||'Sem resposta')}</dd>`).join('')}</dl>
    ${editable?'<button class="outline-btn" data-edit-intake>Editar respostas</button>':''}
    ${whatsappExport(text.join('\n'),'Compartilhar anamnese no WhatsApp')}</details>`;
