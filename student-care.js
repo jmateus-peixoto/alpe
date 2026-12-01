@@ -73,15 +73,7 @@ function whatsappExport(text, label) {
 }
 
 function shareWorkout(workout, student) {
-  const lines = [workout.name, workout.level, `Duração estimada pelo personal: ${workout.duration} min`];
-  workout.exercises.forEach((base,index) => {
-    const exercise = student ? studentExercise(student.id,workout.id,base) : base;
-    const prescription = exercise.setCount || exercise.repCount ? exercisePrescription(exercise) : exercise.sets || exercisePrescription(exercise);
-    lines.push(`${index+1}. ${exercise.name} · ${prescription} · descanso de ${plannedRestSeconds(exercise)} s`);
-    if (exercise.pausedForReview) lines.push('Pausado para revisão pelo personal.');
-    if (exercise.coachAdjustment) lines.push(exercise.coachAdjustment);
-  });
-  return whatsappExport(lines.join('\n'),'Exportar treino para WhatsApp');
+  return `<button type="button" class="outline-btn export-link" data-workout-pdf="${esc(workout.id)}" data-plan-student="${esc(student?.id || '')}">${icon('file-text','button-icon')} Exportar treino em PDF</button>`;
 }
 
 function intakeForm(student) {
