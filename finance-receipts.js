@@ -15,16 +15,20 @@ function dashboardFinanceCard() {
     <div><dt>Recebido no mês</dt><dd>${money(summary.paidTotal)}</dd></div><div><dt>Falta receber</dt><dd>${money(summary.pendingTotal)}</dd></div></dl></section>`;
 }
 
-async function paymentReceipt(key,file) {
+function paymentReceipt(key,file) {
+  return browserDocument('alpe-demo-receipts','receipts',key,file);
+}
+
+async function browserDocument(database,collection,key,file) {
   const db=await new Promise((resolve,reject)=>{
-    const request=indexedDB.open('alpe-demo-receipts',1);
-    request.onupgradeneeded=()=>request.result.createObjectStore('receipts');
+    const request=indexedDB.open(database,1);
+    request.onupgradeneeded=()=>request.result.createObjectStore(collection);
     request.onerror=()=>reject(request.error);
     request.onsuccess=()=>resolve(request.result);
   });
   try {
     return await new Promise((resolve,reject)=>{
-      const tx=db.transaction('receipts',file?'readwrite':'readonly'),store=tx.objectStore('receipts');
+      const tx=db.transaction(collection,file?'readwrite':'readonly'),store=tx.objectStore(collection);
       const request=file?store.put(file,key):store.get(key);
       tx.oncomplete=()=>resolve(file || request.result);
       tx.onabort=()=>reject(tx.error);

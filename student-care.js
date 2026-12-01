@@ -162,12 +162,12 @@ function firstIntake(student) {
 function intakeCard(student, editable=false) {
   const answers = student.intake;
   const rows = intakeStepsFor(student).flatMap(step=>step.questions);
-  if (!answers) return `<section class="panel care-card"><h3>Anamnese</h3><p>Aguardando o primeiro acesso do aluno.</p></section>`;
-  const text = ['Anamnese · '+student.name,answers.modelName,...rows.filter(({key})=>answers[key]).map(({key,label})=>label+' — '+answers[key])].filter(Boolean);
+  const received=editable?'':receivedIntakeControls(student);
+  if (!answers) return `<section class="panel care-card"><h3>Anamnese</h3><p>Aguardando o primeiro acesso do aluno.</p>${received}</section>`;
   return `<details class="panel care-card"><summary>Anamnese · ${formatDate(answers.updated)}</summary>${answers.modelName?`<h3>${esc(answers.modelName)}</h3>`:''}<dl>
    ${rows.map(({key,label})=>`<dt>${esc(label)}</dt><dd>${esc(answers[key]||'Sem resposta')}</dd>`).join('')}</dl>
    ${editable?'<button class="outline-btn" data-edit-intake>Editar respostas</button>':''}
-   ${whatsappExport(text.join('\n'),'Compartilhar anamnese no WhatsApp')}</details>`;
+   <button class="outline-btn" data-intake-pdf="${esc(student.id)}">${icon('file-text','button-icon')} Exportar anamnese em PDF</button>${received}</details>`;
 }
 
 function hydrationCard(student) {

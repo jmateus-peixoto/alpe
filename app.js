@@ -585,6 +585,7 @@ function wireAppearanceEditor(){
  root.querySelector('[data-action="save-brand"]')?.addEventListener('click',saveBrand);
 }
 function wireCommon(){
+ wireIntakePdf();
  root.querySelector('[data-edit-intake-template]')?.addEventListener('click',openIntakeLibrary);
  root.querySelector('[data-open-current-finance]')?.addEventListener('click',()=>{data.financeMonth=localDateKey().slice(0,7);selectedFinanceDate='';navigateCoachPage('Financeiro');});
  root.querySelectorAll('[data-student-plans]').forEach(b=>b.onclick=()=>openStudentPlans(studentBy(b.dataset.studentPlans)));
@@ -841,6 +842,7 @@ function renderStudent(){applyStudentTheme();clearInterval(restTimerInterval);re
  showModal(`<div class="modal-head"><h2>Editar anamnese</h2><button class="icon-btn" aria-label="Fechar" data-close>${icon('x')}</button></div>${intakeForm(s)}`);
  wireIntake(document.querySelector('[data-intake-form]'),s);
 });
+wireIntakePdf();
 root.querySelector('[data-action="start-workout"]')?.addEventListener('click',()=>renderStudentExercise(s,w));
 root.querySelectorAll('[data-play],[data-student-workout],[data-scheduled-workout]').forEach(button=>button.onclick=()=>{
  const id=button.dataset.workout||button.dataset.studentWorkout||button.dataset.scheduledWorkout||w?.id;
@@ -1064,5 +1066,5 @@ function exitStudent() {
 root.addEventListener('click',event=>{const metric=event.target.closest('[data-metric]');if(metric&&data.studentMode){data.trackingMetric=metric.dataset.metric;save();render()}});
 const colorSchemeQuery=window.matchMedia?.('(prefers-color-scheme: dark)');
 colorSchemeQuery?.addEventListener?.('change',()=>{if(!signedInAs || (data.studentMode && studentThemeMode()==='system')) render()});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=65').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=66').catch(()=>{});
 render();
