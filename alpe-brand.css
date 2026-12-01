@@ -395,3 +395,77 @@ body:has(.exercise-carousel[open]) {overflow:hidden}
   .appearance-layout .mini-phone {max-width:100%}
   .main-area {overflow-wrap:anywhere}
 }
+
+.dashboard-finance dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1rem}
+.dashboard-finance dt,.individual-plan-row small {color:var(--muted);font-size:.875rem}
+.dashboard-finance dd {margin:.35rem 0 0;font-size:1.4rem;font-weight:700}
+.individual-plan-row {display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.individual-plan-row small {display:block}
+.finance-receipt {margin:1rem 0}
+.finance-receipt input {width:100%;min-width:0}
+.finance-receipt [hidden],#workout-form section[hidden] {display:none}
+
+/* One exercise per slide. The gutters keep the neighbouring cards visible. */
+dialog.exercise-carousel[open] {
+  display:flex;flex-direction:column;width:min(100%,32rem);height:min(58rem,96dvh);
+  max-height:100dvh;margin:auto;overflow:hidden;touch-action:pan-x pan-y;
+  background:#1b1c20!important;color:#fff;
+}
+.deck-header,.deck-pagination {display:flex;align-items:center;gap:.65rem;flex:none}
+.deck-header {padding:.75rem 1rem}
+.deck-header strong {flex:1;min-width:0;font-size:1rem;overflow-wrap:anywhere}
+.deck-header .icon-btn,.deck-finish,.slide-feedback,.slide-rest,.deck-pagination button {
+  display:inline-grid;place-items:center;padding:0;line-height:1;border:0;cursor:pointer;
+}
+.deck-header .icon-btn,.deck-pagination button {background:transparent;color:#eee;min-width:40px;min-height:40px}
+.deck-finish,.slide-rest {background:var(--brand-lime);color:var(--brand-on-primary);border-radius:50%}
+.deck-finish {width:42px;height:42px;flex:none}
+.exercise-track {
+  --gutter:8%;position:relative;flex:1;min-height:0;display:grid;grid-auto-flow:column;
+  grid-auto-columns:100%;gap:12px;padding:0 var(--gutter);overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+}
+.exercise-track::-webkit-scrollbar,.exercise-slide::-webkit-scrollbar,.session-tools::-webkit-scrollbar {display:none}
+.exercise-slide {
+  scroll-snap-align:center;scroll-snap-stop:always;overflow:auto;scrollbar-width:none;
+  display:flex;flex-direction:column;align-items:stretch;min-height:0;min-width:0;
+  background:#33353c;color:#fafafa;border-radius:18px;overflow-wrap:anywhere;
+}
+.exercise-slide[inert] {transform:scaleY(.89);opacity:.77}
+.slide-title {background:#111216;text-align:center;padding:.8rem .75rem}
+.slide-title :is(h2,h3) {font:750 1.075rem/1.25 Manrope,system-ui,sans-serif;margin:0;color:white}
+.slide-media {display:grid;grid-template:100% / minmax(0,1fr);place-items:center;position:relative;flex:none;width:100%;height:clamp(6rem,29dvh,16rem);background:#25262c}
+.slide-media :is(video,iframe,.slide-play) {width:100%;height:100%;border:0}
+.slide-play {display:grid;place-items:center;position:relative;background:#1b1c22;color:white;padding:0;overflow:hidden}
+.slide-play img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide-play span {position:relative;border-radius:50%;background:#15151acc;padding:12px;display:grid;place-items:center}
+.slide-placeholder {display:grid;justify-items:center;gap:.65rem;color:#cacbd4;font-size:.8rem}
+.slide-placeholder svg {width:2.75rem;height:2.75rem;stroke-width:1.35}
+.slide-prescription {text-align:center;padding:0 .8rem .6rem}
+.slide-rest {position:relative;width:3rem;height:3rem;margin-top:-1.5rem;vertical-align:top;box-shadow:0 0 0 4px #33353c}
+.slide-rest svg {width:1.45rem;height:1.45rem}
+.slide-prescription dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.85rem 0}
+.slide-prescription dd {font-weight:800;font-size:1.25rem;margin:0}
+.slide-prescription dt {color:#c6c7ce;font-size:.78rem;margin-top:.25rem}
+.slide-log-link {display:inline-flex;align-items:center;gap:.45rem;border:1px solid #62646d;border-radius:99px;background:transparent;color:white;padding:.45rem .8rem;font:inherit;font-size:.875rem}
+.slide-log-link svg {width:1rem;height:1rem}
+.slide-coach-note {font-size:.875rem;color:#ececf0}
+.slide-actions {margin-top:auto;display:flex;align-items:stretch;gap:.5rem;padding:.9rem}
+.slide-feedback {border-radius:50%;width:44px;height:44px;flex:none;background:#53555e;color:white}
+.slide-actions .primary-btn {flex:1;min-width:0;min-height:44px;white-space:normal;height:auto}
+.deck-pagination {justify-content:center;min-height:3rem;padding:.2rem .75rem}
+.deck-pagination>span {font-size:.78rem;color:#d2d3d9;font-variant-numeric:tabular-nums}
+.deck-pagination button:disabled {opacity:.3}
+.slide-dots {display:flex;min-width:0;max-width:55%;overflow:auto;scrollbar-width:none}
+.slide-dots button {min-width:22px;min-height:34px}
+.slide-dots button::after {content:"";width:6px;height:6px;border-radius:50%;background:#797b87}
+.slide-dots button[aria-current]::after {width:12px;height:8px;border-radius:5px;background:var(--brand-lime)}
+.session-tools {width:min(94%,28rem);max-height:85dvh;overflow:auto;margin:auto;padding:1rem;border:1px solid #555760;border-radius:16px;background:#202126;color:white;scrollbar-width:none}
+.session-tools::backdrop {background:#0009}
+.session-tools .modal-head h2 {margin:0;color:white}
+.session-tools .modal-head .icon-btn {background:#33353c;color:white}
+.session-tools [hidden] {display:none!important}
+@media(max-width:760px),(pointer:coarse) and (orientation:landscape) and (max-height:520px) {
+  dialog.exercise-carousel[open] {width:100%;max-width:100%;height:100dvh;border-radius:0;
+    padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
+}

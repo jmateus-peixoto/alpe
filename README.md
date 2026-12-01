@@ -23,6 +23,10 @@ Abra a demonstração por HTTPS. No iPhone, use **Compartilhar → Adicionar à 
 
 No primeiro acesso, o aluno preenche a anamnese. No **Perfil**, pode rever e compartilhar as respostas e consultar a estimativa de água com base no último peso informado. Use dados fictícios na apresentação.
 
-Durante o treino, deslize para os lados ou use os botões do carrossel. A seta do cabeçalho permite voltar ao aplicativo. **Continuar treino** recupera o exercício, as séries e os valores digitados neste navegador. A duração exibida é a estimativa cadastrada pelo personal.
+Durante o treino, deslize os cartões para os lados ou use as setas e os indicadores. O cronômetro inicia o descanso, **Registrar séries** abre as cargas e repetições e o balão de conversa abre o feedback. **Finalizar exercício** avança para o próximo pendente. A seta do cabeçalho permite voltar ao aplicativo. **Continuar treino** recupera o exercício, as séries e os valores digitados neste navegador. A duração exibida é a estimativa cadastrada pelo personal.
 
 Em **Treinos → Biblioteca**, o personal organiza as rotinas por classificação, inclusive as que ainda não foram atribuídas. No editor de cada treino, pode permitir ou bloquear séries extras. A visão geral sinaliza fichas vencidas, com até sete dias de validade ou até duas sessões restantes. A renovação é individual. Os avisos do aparelho dependem de permissão e são verificados ao abrir o painel.
+
+Em **Alunos → Gerenciar treinos**, atribua uma rotina a um dia livre ou edite os exercícios da ficha individual. O modelo da biblioteca continua disponível para os demais alunos. Uma ficha vencida aparece no início do aplicativo do aluno, com a opção de avisar o personal pelo WhatsApp. Em **Perfil**, o aluno pode ativar os avisos de vencimento neste aparelho.
+
+O resumo financeiro da visão geral usa as cobranças do mês atual. Em **Financeiro**, é possível anexar o comprovante Pix ao registrar o recebimento ou adicioná-lo depois. O arquivo fica armazenado neste navegador.

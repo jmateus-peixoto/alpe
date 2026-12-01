@@ -74,7 +74,7 @@ function hydrationCard(student) {
 
 function resumeCards(student) {
   return Object.entries(data.trainingSessions?.[student.id] || {}).map(([id,session])=>{
-    const workout=workoutBy(id);
+    const workout=assignedPlan(workoutBy(id),student.id);
     if (!workout?.students.includes(student.id) || !workout.exercises.length) return '';
     return `<section class="panel care-card"><h3>Treino em andamento</h3><p>${esc(workout.name)} · exercício ${Math.min(session.index+1,workout.exercises.length)} de ${workout.exercises.length}</p><button class="primary-btn" data-student-workout="${esc(id)}">Continuar treino</button></section>`;
   }).join('');
