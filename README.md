@@ -8,10 +8,10 @@ Na pasta do projeto, execute `python3 -m http.server 8000` e abra [a demonstraç
 
 | Perfil | E-mail | Senha de demonstração |
 | --- | --- | --- |
-| Personal · Camila Rocha | personal@example.com | 123456 |
+| Personal · Jeffeter Rodrigues | personal@example.com | 123456 |
 | Aluna · Mariana Costa | mariana@example.com | 123456 |
 
-No painel de Camila, abra **Financeiro** para mostrar o calendário de vencimentos ou **Indicações** para compartilhar um item. Entre como Mariana para ver o treino, o histórico de evolução e as indicações destinadas a ela. Nos dois perfis, **Perfil → Sair da conta** volta à tela de acesso.
+No painel do personal, abra **Financeiro** para mostrar o calendário de vencimentos ou **Indicações** para compartilhar um item. Entre como Mariana para ver o treino, o histórico de evolução e as indicações destinadas a ela. Nos dois perfis, **Perfil → Sair da conta** volta à tela de acesso.
 
 As alterações ficam no navegador. Uma janela privativa nova inicia uma demonstração limpa, com datas relativas à primeira visita. O login é uma simulação local para apresentações com dados fictícios.
 

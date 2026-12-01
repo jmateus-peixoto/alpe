@@ -1,4 +1,4 @@
-:root{--brand-lime:#D7FF3C;--brand-graphite:#16181C;--brand-detail:#8A8F98;--green:#D7FF3C;--green-dark:#657d00;--bg:#F3F3F1;--surface:#fff;--surface2:#f8f8f6;--ink:#16181C;--muted:#737780;--line:#e5e6e3;--nav:#16181C;color:#16181C;background:#F3F3F1;font-family:'Manrope','DM Sans',sans-serif}
+:root{--brand-lime:#23B8C2;--brand-graphite:#FFFFFF;--brand-detail:#8A8F98;--green:#23B8C2;--green-dark:#10555A;--bg:#F3F3F1;--surface:#fff;--surface2:#f8f8f6;--ink:#16181C;--muted:#737780;--line:#e5e6e3;--nav:#FFFFFF;color:#16181C;background:#F3F3F1;font-family:'Manrope','DM Sans',sans-serif}
 body{background:var(--bg);font-family:'Manrope','DM Sans',sans-serif}
 button,input,select,textarea{font-family:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#91aa16}
@@ -338,7 +338,8 @@ html {font-size:100%}
 html, .exercise-carousel, .modal, .sidebar {scrollbar-width:none}
 html::-webkit-scrollbar, .exercise-carousel::-webkit-scrollbar, .modal::-webkit-scrollbar, .sidebar::-webkit-scrollbar {display:none}
 @media(display-mode:standalone) {html, body {touch-action:pan-x pan-y}}
-.login-splash {display:grid;justify-items:center;gap:1rem;color:white;text-align:center}
+.login-splash {display:grid;justify-items:center;gap:1rem;color:var(--on-secondary);text-align:center}
+.theme-dark .login-splash {color:#fff}
 .login-splash .brand-mark {width:min(70vw,230px);height:auto}
 .intake-welcome {max-width:38rem;margin:1.5rem auto;padding:1.5rem}
 .intake-welcome .brand {color:inherit;margin:0 0 1rem}

@@ -17,7 +17,7 @@ function workoutPdfContent(workout,student) {
     if(muscles.length)content.push(pdfText(muscles.join(' · ')));
     if(exercise.pausedForReview)content.push(pdfText('Pausado para revisão pelo personal.'));
     if(exercise.coachAdjustment)content.push(pdfText(exercise.coachAdjustment));
-    if(/^https?:\/\//i.test(exercise.video || ''))content.push({...pdfText('Ver demonstração em vídeo'),link:exercise.video,color:'#493a72',decoration:'underline'});
+    if(/^https?:\/\//i.test(exercise.video || ''))content.push({...pdfText('Ver demonstração em vídeo'),link:exercise.video,style:'reportLink'});
   });
   if(!plan.exercises.length)content.push(pdfText('Nenhum exercício cadastrado.'));
   return content;
@@ -83,7 +83,7 @@ async function createStudentReport(student) {
   ]));
   section('Indicações do personal',data.indications.filter(item=>item.audience===id || item.audience===allStudentsAudience).flatMap(item=>[
     pdfLabel(item.title),pdfText([item.category,item.note].filter(Boolean).join(' · ')),
-    ...(indicationLink(item.link)?[{...pdfText('Abrir indicação'),link:indicationLink(item.link),decoration:'underline'}]:[])
+    ...(indicationLink(item.link)?[{...pdfText('Abrir indicação'),link:indicationLink(item.link),style:'reportLink'}]:[])
   ]));
   const intake=student.intake;
   section('Anamnese',intake?[pdfText([intake.modelName,formatDate(intake.updated)].filter(Boolean).join(' · ')),...intakePdfContent(student)]:[],'Aguardando as respostas do aluno.');

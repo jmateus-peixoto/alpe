@@ -1,6 +1,6 @@
 function pdfHeading(category,title,details) {
   return [
-    {text:category,color:'#59457b',bold:true,fontSize:10,characterSpacing:1},
+    {text:category,style:'category',bold:true,fontSize:10,characterSpacing:1},
     {text:title,fontSize:23,bold:true,margin:[0,5,0,3]},
     {text:details.filter(Boolean).join('  ·  '),color:'#505462',margin:[0,0,0,8]}
   ];
@@ -24,14 +24,51 @@ function createIntakePdf(student) {
   return createReportPdf({title:(modelName || 'Anamnese')+' · '+student.name,filename:'anamnese-'+student.name,date:updated,content:content.concat(intakePdfContent(student))});
 }
 
+async function reportLogo(src,background) {
+  if(!src)return;
+  try{
+    const image=new Image();
+    image.src=src;
+    await image.decode();
+    const scale=Math.min(650/image.naturalWidth,180/image.naturalHeight);
+    const canvas=document.createElement('canvas');
+    const padding=background?8:0;
+    const width=Math.max(1,Math.round(image.naturalWidth*scale)),height=Math.max(1,Math.round(image.naturalHeight*scale));
+    canvas.width=width+padding*2;canvas.height=height+padding*2;
+    const ctx=canvas.getContext('2d');
+    if(background){ctx.fillStyle=background;ctx.fillRect(0,0,canvas.width,canvas.height);}
+    ctx.drawImage(image,padding,padding,width,height);
+    return canvas.toDataURL('image/png');
+  }catch{return undefined;}
+}
+
 async function createReportPdf({title,filename,date,content,files}) {
+  const brand=savedAppearance();
+  const primary=brand.color,secondary=brand.secondary;
+  const ink=[primary,secondary].find(color=>contrastRatio(color,'#ffffff')>=4.5)
+    || mixToward(primary,0,0.56);
+  const [logo,alpe]=await Promise.all([
+    reportLogo(brand.logo || brand.logoDark || brand.symbol,!brand.logo && brand.logoDark?'#16181c':null),
+    reportLogo(alpeWordmark(false))
+  ]);
   await import('./Assets/pdfmake/pdfmake.min.js');
   await import('./Assets/pdfmake/vfs_fonts.js');
   const pdf=pdfMake.createPdf({
-    info:{title},files,pageSize:'A4',pageMargins:[44,40,44,48],
+    info:{title},files,pageSize:'A4',pageMargins:[44,98,44,46],
+    images:{...(logo && {personal:logo}),...(alpe && {alpe})},
+    header:(_page,_total,size)=>({
+      margin:[44,22,44,0],stack:[
+        logo?{image:'personal',fit:[158,49]}:{text:brand.name && brand.name!==defaultBrand.name?brand.name:brand.coach,bold:true,fontSize:15,color:ink},
+        {margin:[0,7,0,0],canvas:[
+          {type:'line',x1:0,y1:0,x2:52,y2:0,lineWidth:3,lineColor:primary},
+          {type:'line',x1:52,y1:0,x2:size.width-88,y2:0,lineWidth:1,lineColor:secondary}
+        ]}
+      ]
+    }),
     defaultStyle:{font:'Roboto',fontSize:11,color:'#222430',lineHeight:1.15},
     styles:{
-      section:{fontSize:15,bold:true,color:'#483967',margin:[0,14,0,3]},
+      category:{color:ink},reportLink:{color:ink,decoration:'underline'},
+      section:{fontSize:15,bold:true,color:ink,margin:[0,14,0,3]},
       question:{bold:true,margin:[0,7,0,2]},
       answer:{color:'#404452'}
     },
@@ -40,7 +77,11 @@ async function createReportPdf({title,filename,date,content,files}) {
       const following=nearby.getFollowingNodesOnPage();
       return !following.some(item=>item.style==='answer');
     },
-    footer:(page,total)=>({text:'Alpe   ·   '+page+' / '+total,alignment:'right',fontSize:9,color:'#595c68',margin:[44,16,44,0]}),
+    footer:(page,total)=>({margin:[44,14,44,0],fontSize:7,color:'#595c68',columnGap:2,columns:[
+      {width:'*',text:''},{width:52,text:'desenvolvido por',noWrap:true,alignment:'right'},
+      alpe?{width:18,image:'alpe'}:{width:18,text:'Alpe',bold:true},
+      {width:'*',text:page+' / '+total,alignment:'right'}
+    ]}),
     content
   });
   const blob=await pdf.getBlob();
