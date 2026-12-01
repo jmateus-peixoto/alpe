@@ -1,11 +1,21 @@
 // The prototype shares these records between the two views in the same browser.
-const intakeQuestions = [
-  ['goal','O que você quer alcançar com os treinos?'],
-  ['routine','Como é sua rotina de atividade física?'],
-  ['availability','Quais dias e horários funcionam para você?'],
-  ['limitations','Tem alguma dor, lesão ou restrição para o exercício?'],
-  ['guidance','Há alguma orientação de saúde que seu personal precisa conhecer?']
+const defaultIntakeSteps = [
+  {title:'Objetivo', questions:[{key:'goal', label:'O que você quer alcançar com os treinos?', required:true}]},
+  {title:'Rotina', questions:[
+    {key:'routine', label:'Como é sua rotina de atividade física?'},
+    {key:'availability', label:'Quais dias e horários funcionam para você?'}
+  ]},
+  {title:'Saúde', questions:[
+    {key:'limitations', label:'Tem alguma dor, lesão ou restrição para o exercício?'},
+    {key:'guidance', label:'Há alguma orientação de saúde que seu personal precisa conhecer?'},
+    {key:'weight', label:'Peso atual em kg', type:'weight'}
+  ]}
 ];
+
+function intakeStepsFor(student) {
+  // Older completed intakes predate template snapshots and used the default questions.
+  return student.intake ? student.intake.steps || defaultIntakeSteps : data.intakeTemplate || defaultIntakeSteps;
+}
 
 function whatsappExport(text, label) {
   return `<a class="outline-btn export-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(text)}">${icon('share-2','button-icon')}${esc(label)}</a>`;
@@ -25,21 +35,61 @@ function shareWorkout(workout, student) {
 
 function intakeForm(student) {
   const answers = student.intake || {};
-  const fields = intakeQuestions.map(([key,label],i)=>`<div class="field"><label for="intake-${key}">${label}</label>
-    <textarea id="intake-${key}" name="${key}" maxlength="1000" ${i===0?'required':''}>${esc(answers[key] ?? (i===0?student.goal || '':''))}</textarea></div>`);
-  return `<form class="intake-form" data-intake-form>${fields.join('')}
-    <div class="field"><label for="intake-weight">Peso atual em kg (opcional)</label>
-    <input id="intake-weight" name="weight" type="number" inputmode="decimal" min="1" max="600" step="0.1" value="${esc(answers.weight||'')}"></div>
-    <button class="primary-btn">Salvar anamnese</button></form>`;
+  const intakeSteps=intakeStepsFor(student);
+  const indicators = intakeSteps.map((step,i)=>`<li><span class="intake-number" aria-hidden="true">${i+1}</span>${esc(step.title)}</li>`);
+  const panels = intakeSteps.map((step,i)=>{
+    const fields=step.questions.map(({key,label,type,required})=>{
+      const value=answers[key] ?? (key==='goal' ? student.goal || '' : '');
+      const input=type==='weight'
+        ? `<input id="intake-weight" name="weight" type="number" inputmode="decimal" min="1" max="600" step="0.1" ${required?'required':''} value="${esc(value)}">`
+        : `<textarea id="intake-${key}" name="${key}" maxlength="1000" ${required?'required':''}>${esc(value)}</textarea>`;
+      return `<div class="field"><label for="intake-${key}">${esc(label)}${required?'':' (opcional)'}</label>${input}</div>`;
+    });
+    return `<fieldset aria-label="${esc(step.title)}" ${i?'hidden disabled':''}>${fields.join('')}</fieldset>`;
+  });
+  return `<form class="intake-form" data-intake-form>
+    <p class="intake-progress" tabindex="-1"></p>
+    <ol class="intake-steps" aria-label="Etapas da anamnese">${indicators.join('')}</ol>
+    ${panels.join('')}
+    <div class="intake-actions"><button type="button" class="outline-btn" data-intake-back hidden>Voltar</button>
+    <button type="submit" class="primary-btn">Continuar</button></div></form>`;
 }
 
 function wireIntake(form,student) {
+  const intakeSteps=intakeStepsFor(student);
+  const panels=[...form.querySelectorAll('fieldset')], markers=[...form.querySelectorAll('.intake-steps li')];
+  const progress=form.querySelector('.intake-progress'), back=form.querySelector('[data-intake-back]'), submit=form.querySelector('[type="submit"]');
+  let current=0;
+  function showStep(index,focus=true) {
+    current=index;
+    panels.forEach((panel,i)=>{
+      panel.hidden=panel.disabled=i!==current;
+      if(i===current)markers[i].setAttribute('aria-current','step');
+      else markers[i].removeAttribute('aria-current');
+      markers[i].classList.toggle('complete',i<current);
+    });
+    progress.textContent=`Etapa ${index+1} de ${panels.length} · ${intakeSteps[index].title}`;
+    back.hidden=index===0;
+    submit.textContent=index===panels.length-1?'Salvar anamnese':'Continuar';
+    if(focus)progress.focus();
+  }
+  showStep(0,false);
+  back.onclick=()=>showStep(current-1);
+  form.oninput=event=>event.target.setCustomValidity('');
   form.onsubmit = event => {
     event.preventDefault();
-    const answers = Object.fromEntries(new FormData(form));
-    if (!answers.goal.trim()) { form.elements.goal.focus(); return; }
-    student.intake = {...answers,updated:localDateKey()};
-    save(); closeModal(); render(); toast('Anamnese salva');
+    const blank=[...panels[current].querySelectorAll('[required]')].find(field=>!field.value.trim());
+    if(blank){
+      blank.setCustomValidity('Preencha esta resposta para continuar.');
+      blank.reportValidity();return;
+    }
+    if(current<panels.length-1){showStep(current+1);return;}
+    panels.forEach(panel=>panel.disabled=false);
+    const answers=Object.fromEntries(new FormData(form));
+    const previous=student.intake;
+    student.intake={...answers,steps:structuredClone(intakeSteps),updated:localDateKey()};
+    try{save();}catch{student.intake=previous;showStep(current,false);toast('Não foi possível salvar a anamnese neste aparelho.');return;}
+    closeModal();render();toast('Anamnese salva');
   };
 }
 
@@ -53,11 +103,11 @@ function firstIntake(student) {
 
 function intakeCard(student, editable=false) {
   const answers = student.intake;
-  const rows = [...intakeQuestions,['weight','Peso em kg']];
+  const rows = intakeStepsFor(student).flatMap(step=>step.questions);
   if (!answers) return `<section class="panel care-card"><h3>Anamnese</h3><p>Aguardando o primeiro acesso do aluno.</p></section>`;
-  const text = ['Anamnese · '+student.name,...rows.filter(([key])=>answers[key]).map(([key,label])=>label+' — '+answers[key])];
+  const text = ['Anamnese · '+student.name,...rows.filter(({key})=>answers[key]).map(({key,label})=>label+' — '+answers[key])];
   return `<details class="panel care-card"><summary>Anamnese · ${formatDate(answers.updated)}</summary><dl>
-   ${rows.map(([key,label])=>`<dt>${label}</dt><dd>${esc(answers[key]||'Sem resposta')}</dd>`).join('')}</dl>
+   ${rows.map(({key,label})=>`<dt>${esc(label)}</dt><dd>${esc(answers[key]||'Sem resposta')}</dd>`).join('')}</dl>
    ${editable?'<button class="outline-btn" data-edit-intake>Editar respostas</button>':''}
    ${whatsappExport(text.join('\n'),'Compartilhar anamnese no WhatsApp')}</details>`;
 }
@@ -69,7 +119,7 @@ function hydrationCard(student) {
   const liters = latest ? (Number(latest.weight)*0.035).toLocaleString('pt-BR',{maximumFractionDigits:2}) : '';
   return `<section class="panel care-card"><h3>Água por dia</h3>${latest?
    `<strong>${liters} L</strong><p>Estimativa para adultos saudáveis · ${Number(latest.weight).toLocaleString('pt-BR')} kg × 35 mL. O calor e o exercício podem alterar a necessidade. Se tiver restrição de líquidos, siga a orientação do seu profissional de saúde.</p>`:
-   '<p>Informe seu peso na anamnese para ver a estimativa.</p>'}</section>`;
+   '<p>A estimativa ficará disponível quando houver um peso registrado.</p>'}</section>`;
 }
 
 function resumeCards(student) {

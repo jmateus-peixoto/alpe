@@ -342,6 +342,7 @@ html::-webkit-scrollbar, .exercise-carousel::-webkit-scrollbar, .modal::-webkit-
 .login-splash .brand-mark {width:min(70vw,230px);height:auto}
 .intake-welcome {max-width:38rem;margin:1.5rem auto;padding:1.5rem}
 .intake-welcome .brand {color:inherit;margin:0 0 1rem}
+.intake-welcome .brand:has(.brand-signature) {flex-direction:column;align-items:flex-start}
 .intake-welcome .brand img {max-width:100%}
 .intake-form .field {margin:1rem 0}
 .intake-form textarea {min-height:3.5rem}
@@ -469,3 +470,25 @@ dialog.exercise-carousel[open] {
   dialog.exercise-carousel[open] {width:100%;max-width:100%;height:100dvh;border-radius:0;
     padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
 }
+
+.intake-form fieldset {border:0;padding:0;margin:0;min-width:0}
+.intake-form [hidden] {display:none}
+.intake-progress {margin:1rem 0 .5rem;font-size:.875rem;font-weight:700}
+.intake-steps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));gap:.45rem;margin:0 0 1.25rem;padding:0;list-style:none}
+.intake-steps li {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.55rem 0;border-bottom:3px solid var(--line);font-size:.875rem;color:var(--muted)}
+.intake-number {display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--surface2);color:var(--ink)}
+.intake-steps li[aria-current],.intake-steps .complete {border-color:var(--brand-lime)}
+.intake-steps li[aria-current] {font-weight:700;color:var(--ink)}
+.intake-steps li[aria-current] .intake-number {background:var(--brand-lime);color:var(--brand-on-primary)}
+.intake-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:1rem 0}
+.intake-actions .primary-btn {margin-inline-start:auto}
+
+.template-step {margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;min-width:0}
+.template-line,.template-options {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+.template-line>label {font-weight:700}
+.template-controls {display:flex;gap:.25rem}
+.template-question {margin:.75rem 0;padding:.6rem 0;border-top:1px solid var(--line)}
+.template-step input:is([data-title],[data-label]) {width:100%;min-width:0;margin:.35rem 0;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+.template-options {font-size:.85rem}
+.template-options label {display:inline-flex;align-items:center;gap:.4rem}
+.intake-steps li {overflow-wrap:anywhere;min-width:0}
