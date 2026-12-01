@@ -56,3 +56,9 @@ scheduleDemoStudent('s3', [[1,'w1'],[4,'w3']]);
 scheduleDemoStudent('s5', [[0,'w3'],[3,'w2']]);
 const demoMonth = seed.demoStart.slice(0,7);
 seed.financePayments = {['s2|'+demoMonth]:{studentId:'s2',month:demoMonth,amount:390,status:'paid',paidAt:seed.demoStart}};
+
+// One unassigned library routine and two renewal scenarios for presentations.
+Object.assign(seed.workouts[0], {expiryMode:'date',expiryDate:demoDate(5)});
+Object.assign(seed.workouts[1], {expiryMode:'sessions',maxSessions:2});
+seed.workouts.push({id:'w4',name:'Treino D · Mobilidade',focus:'Mobilidade e controle',duration:25,level:'Iniciante',
+ students:[],allowExtraSets:false,exercises:[{name:'Mobilidade de quadril',sets:'2 × 8',rest:'30s'},{name:'Rotação torácica',sets:'2 × 8',rest:'30s'}]});

@@ -1,20 +1,20 @@
 {
-  "name": "Camila Rocha Personal",
-  "short_name": "Camila Rocha",
+  "name": "Alpe — Treino com propósito",
+  "short_name": "Alpe",
   "description": "Treinos personalizados para você.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F3F3F1",
-  "theme_color": "#8254EB",
+  "theme_color": "#D7FF3C",
   "icons": [
     {
-      "src": "Assets/Camila-192.png",
+      "src": "Assets/Alpe-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "Assets/Camila-512.png",
+      "src": "Assets/Alpe-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

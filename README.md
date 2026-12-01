@@ -18,3 +18,11 @@ As alterações ficam no navegador. Uma janela privativa nova inicia uma demonst
 ## Instalar no celular
 
 Abra a demonstração por HTTPS. No iPhone, use **Compartilhar → Adicionar à Tela de Início** no Safari e, se aparecer, ative **Abrir como App da Web**. No Android, abra o menu do Chrome e escolha **Instalar** na opção de adicionar aplicativos à tela inicial. Abra o ícone criado para usar a navegação do aplicativo. No painel do personal, **Mais** reúne as demais áreas, incluindo Financeiro e Perfil.
+
+## Treino e acompanhamento
+
+No primeiro acesso, o aluno preenche a anamnese. No **Perfil**, pode rever e compartilhar as respostas e consultar a estimativa de água com base no último peso informado. Use dados fictícios na apresentação.
+
+Durante o treino, deslize para os lados ou use os botões do carrossel. A seta do cabeçalho permite voltar ao aplicativo. **Continuar treino** recupera o exercício, as séries e os valores digitados neste navegador. A duração exibida é a estimativa cadastrada pelo personal.
+
+Em **Treinos → Biblioteca**, o personal organiza as rotinas por classificação, inclusive as que ainda não foram atribuídas. No editor de cada treino, pode permitir ou bloquear séries extras. A visão geral sinaliza fichas vencidas, com até sete dias de validade ou até duas sessões restantes. A renovação é individual. Os avisos do aparelho dependem de permissão e são verificados ao abrir o painel.

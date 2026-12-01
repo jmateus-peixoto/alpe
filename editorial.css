@@ -1,2 +1,2 @@
-.field label{font-size:13px}
-@media(max-width:760px){.page-heading h1{font-size:27px}}
+.field label{font-size:0.8125rem}
+@media(max-width:760px){.page-heading h1{font-size:1.6875rem}}
