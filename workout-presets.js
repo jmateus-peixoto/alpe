@@ -32,8 +32,11 @@ function presetOptions(kind,values,selected){
   const current=String(selected);
   return [...new Set([...values,current])].map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(presetLabel(kind,v))}</option>`).join('');
 }
-function presetField(kind,values,selected,disabled=false){
-  return `<label class="field preset-field"><span>${presetLabels[kind]}</span><select name="${kind}" data-preset="${kind}" ${disabled?'disabled':''}>${presetOptions(kind,values,selected)}</select></label>`;
+function presetField(kind,values,selected,readOnly=false){
+  if(readOnly){
+    return `<dl class="preset-field prescribed-value"><dt>${presetLabels[kind]}</dt><dd>${esc(presetLabel(kind,selected))}</dd></dl>`;
+  }
+  return `<label class="field preset-field"><span>${presetLabels[kind]}</span><select name="${kind}" data-preset="${kind}">${presetOptions(kind,values,selected)}</select></label>`;
 }
 function newExerciseDefaults(student){
   const p=workoutPresets(student),pick=(k,v)=>p[k].includes(v)?v:p[k][0];

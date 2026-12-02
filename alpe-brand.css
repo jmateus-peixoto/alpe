@@ -503,7 +503,9 @@ dialog.exercise-carousel[open] {
 .preset-field {display:grid;gap:.35rem;min-width:0}
 .preset-field select {width:100%;max-width:100%}
 .session-presets {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.6rem;margin:.75rem 0}
-.session-presets label {font-size:.85rem}
+.session-presets label,.session-presets dt {font-size:.85rem}
+.session-presets .prescribed-value {margin:0;align-content:start}
+.session-presets .prescribed-value dd {margin:0;font-weight:700;color:var(--ink)}
 
 
 .login-card .brand {display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;gap:2px}

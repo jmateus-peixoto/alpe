@@ -1106,5 +1106,5 @@ function exitStudent() {
 root.addEventListener('click',event=>{const metric=event.target.closest('[data-metric]');if(metric&&data.studentMode){data.trackingMetric=metric.dataset.metric;save();render()}});
 const colorSchemeQuery=window.matchMedia?.('(prefers-color-scheme: dark)');
 colorSchemeQuery?.addEventListener?.('change',()=>{if(!signedInAs || (data.studentMode && studentThemeMode()==='system')) render()});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=71').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=72').catch(()=>{});
 render();
