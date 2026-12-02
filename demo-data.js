@@ -11,7 +11,7 @@ function demoDate(offset) {
 
 const demoCoachBrand={
   name:'Jeffeter Rodrigues',coach:'Jeffeter Rodrigues',color:'#23B8C2',secondary:'#FFFFFF',textOnPrimary:'auto',
-  logo:'Assets/Jeffeter-Rodrigues-Claro.svg',logoDark:'Assets/Jeffeter-Rodrigues.png',symbol:'favicon.svg?v=70'
+  logo:'Assets/Jeffeter-Rodrigues-Claro.svg',logoDark:'Assets/Jeffeter-Rodrigues.png',symbol:'favicon.svg?v=71'
 };
 
 const seed={students:[

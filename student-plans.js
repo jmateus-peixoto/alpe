@@ -1,8 +1,9 @@
 // A student's exercise list can diverge from a library workout while its assignment,
 // expiry and completion history continue to use the original workout ID.
 function assignedPlan(workout, studentId) {
-  const exercises=studentBy(studentId)?.planExercises?.[workout?.id];
-  return workout && exercises ? {...workout,exercises} : workout;
+  if(!workout)return workout;
+  const student=studentBy(studentId),exercises=student?.planExercises?.[workout.id],permissions=student?.planPermissions?.[workout.id];
+  return exercises || permissions ? {...workout,...permissions,exercises:exercises ?? workout.exercises}:workout;
 }
 
 function studentPlansPanel(student) {

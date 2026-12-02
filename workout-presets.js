@@ -2,6 +2,23 @@ const defaultWorkoutPresets={
   setCount:['2','3','4','5','6','10'],repCount:['4-6','6-8','8-10','10-12','10-15'],restSeconds:['30','40','50','60','180']
 };
 const presetLabels={setCount:'Séries',repCount:'Repetições por série',restSeconds:'Descanso entre séries'};
+const sessionPermissionFields={setCount:'allowExtraSets',repCount:'allowRepChanges',restSeconds:'allowRestChanges'};
+function sessionPermissions(workout){
+  return Object.fromEntries(Object.entries(sessionPermissionFields).map(([key,field])=>[key,workout?.[field]!==false]));
+}
+function permissionEditor(workout){
+  const permissions=sessionPermissions(workout);
+  return `<fieldset class="session-permissions"><legend>O que o aluno pode ajustar durante o treino?</legend>
+    ${Object.entries(sessionPermissionFields).map(([key,field])=>`<label class="check-option"><input type="checkbox" name="${field}" ${permissions[key]?'checked':''}> ${key==='repCount'?'Meta de repetições':presetLabels[key]}</label>`).join('')}
+    <p class="form-hint">Desmarque uma opção para fixar o valor prescrito. O aluno sempre pode registrar a carga e as repetições que fez.</p></fieldset>`;
+}
+function sessionPrescription(exercise,draft,allowed){
+  return {...exercise,
+    setCount:(allowed.setCount && draft?.sets?.length) || plannedSetCount(exercise),
+    repRange:(allowed.repCount && draft?.targets?.repCount) || repTarget(exercise),
+    restSeconds:allowed.restSeconds?(draft?.targets?.restSeconds ?? plannedRestSeconds(exercise)):plannedRestSeconds(exercise)
+  };
+}
 function workoutPresets(student){return student?.workoutPresets || data.workoutPresets || defaultWorkoutPresets;}
 function timedExercise(ex){return /\d\s*s\b/i.test(ex.sets || '');}
 function repTarget(ex){
