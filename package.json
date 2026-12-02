@@ -1,0 +1,19 @@
+{
+  "name": "alpe-pwa",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "node backend/build-assets.mjs",
+    "deploy": "wrangler deploy",
+    "test:reminders": "node --test backend/reminders.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  },
+  "dependencies": {
+    "luxon": "^3.7.2"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}

@@ -169,7 +169,7 @@ function hydrationCard(student) {
   const liters = latest ? (Number(latest.weight)*0.035).toLocaleString('pt-BR',{maximumFractionDigits:2}) : '';
   return `<section class="panel care-card"><h3>Água por dia</h3>${latest?
    `<strong>${liters} L</strong><p>Estimativa para adultos saudáveis · ${Number(latest.weight).toLocaleString('pt-BR')} kg × 35 mL. O calor e o exercício podem alterar a necessidade. Se tiver restrição de líquidos, siga a orientação do seu profissional de saúde.</p>`:
-   '<p>A estimativa ficará disponível quando houver um peso registrado.</p>'}</section>`;
+   '<p>A estimativa ficará disponível quando houver um peso registrado.</p>'}${waterReminderControls(student)}</section>`;
 }
 
 function resumeCards(student) {

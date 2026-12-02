@@ -4,7 +4,7 @@ Protótipo demonstrativo de um painel para personal trainers e de um aplicativo 
 
 ## Apresentar a demonstração
 
-Na pasta do projeto, execute `python3 -m http.server 8000` e abra [a demonstração local](http://localhost:8000/). Escolha **Personal** ou **Aluno** e clique em **Usar conta de demonstração**. Para digitar as credenciais, use uma das contas abaixo.
+Na pasta do projeto, execute `npm ci` e `npm run dev` e abra o endereço local indicado pelo Wrangler. Para apresentar só o protótipo estático, execute `npm run build` e `python3 -m http.server 8000 --directory dist` e abra [a demonstração local](http://localhost:8000/). Escolha **Personal** ou **Aluno** e clique em **Usar conta de demonstração**. Para digitar as credenciais, use uma das contas abaixo.
 
 | Perfil | E-mail | Senha de demonstração |
 | --- | --- | --- |
@@ -20,6 +20,16 @@ As alterações ficam no navegador. Uma janela privativa nova inicia uma demonst
 Abra a demonstração por HTTPS. No iPhone, use **Compartilhar → Adicionar à Tela de Início** no Safari e, se aparecer, ative **Abrir como App da Web**. No Android, abra o menu do Chrome e escolha **Instalar** na opção de adicionar aplicativos à tela inicial. Abra o ícone criado para usar a navegação do aplicativo. No painel do personal, **Mais** reúne as demais áreas, incluindo Financeiro e Perfil.
 
 ## Treino e acompanhamento
+
+### Lembrete diário de água
+
+No perfil **Aluno**, abra **Perfil → Água por dia**, escolha um horário e toque em **Ativar lembrete**. Permita as notificações no aparelho. O formulário permite salvar outro horário ou desativar. O horário segue o fuso do aparelho no momento em que o aluno salva a preferência. No iPhone (iOS 16.4 ou posterior), abra o Alpe pela Tela de Início. A entrega depende da conexão e das configurações de notificações do telefone.
+
+O servidor de Web Push e o PWA estão configurados para a mesma origem HTTPS. Na hospedagem estática, o formulário informa que o serviço está indisponível. Para testar o serviço localmente, com Node.js 24 e npm, execute `npm ci` e `npm run dev`. Para testar os horários, as mudanças de fuso e a assinatura Web Push, execute `npm run test:reminders`.
+
+Para colocar o serviço no ar em uma conta Cloudflare, autentique o Wrangler com `npx wrangler login` e execute `npm run deploy`. Use o endereço HTTPS desse Worker para abrir e instalar o PWA. Cada instalação tem um agendamento persistente em um Durable Object. O alarme roda no servidor mesmo com o app fechado. O servidor guarda o destino de push, o horário e o fuso, sem precisar do nome ou das respostas do aluno. As chaves VAPID são geradas na primeira utilização e persistidas no serviço. Preserve o namespace `PUSH_IDENTITY` entre publicações para manter válidas as inscrições existentes.
+
+### Fichas e treinos
 
 No primeiro acesso, o aluno preenche a **Avaliação Padrão**, com 20 perguntas em cinco etapas. Em **Alunos → Modelos de anamnese**, o personal pode criar um modelo em branco, personalizar uma cópia ou escolher o padrão dos próximos acessos. No cadastro do aluno, também pode escolher um modelo individual. Anamneses já respondidas preservam as perguntas originais. No **Perfil**, o aluno pode rever e compartilhar as respostas e consultar a estimativa de água com base no último peso informado. Use dados fictícios na apresentação.
 

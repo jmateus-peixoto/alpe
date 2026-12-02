@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "alpe-pwa",
+  "main": "backend/worker.mjs",
+  "compatibility_date": "2026-04-01",
+  "build": { "command": "npm run build", "watch_dir": ["backend", "Assets"] },
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"], "binding": "ASSETS" },
+  "vars": { "VAPID_SUBJECT": "https://github.com/jmateus-peixoto/alpe" },
+  "durable_objects": { "bindings": [
+    { "name": "REMINDERS", "class_name": "WaterReminder" },
+    { "name": "PUSH_IDENTITY", "class_name": "PushIdentity" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WaterReminder", "PushIdentity"] }]
+}

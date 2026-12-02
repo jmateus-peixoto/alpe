@@ -2,3 +2,8 @@
 *.zip
 DOCUMENTACAO_PROJETO.md
 RELATORIO_REVISAO_TECNICA.md
+
+node_modules/
+dist/
+.wrangler/
+.dev.vars

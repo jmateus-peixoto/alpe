@@ -493,3 +493,9 @@ dialog.exercise-carousel[open] {
 .template-options {font-size:.85rem}
 .template-options label {display:inline-flex;align-items:center;gap:.4rem}
 .intake-steps li {overflow-wrap:anywhere;min-width:0}
+
+.water-reminder {margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.water-reminder h4 {margin:0 0 .75rem}
+.water-reminder label {display:block;margin-bottom:.35rem}
+.water-reminder input {font:inherit;color:var(--ink);background:var(--surface);padding:.5rem;border:1px solid var(--line);border-radius:6px}
+.water-reminder .intake-actions {margin-bottom:0}
