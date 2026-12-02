@@ -7,7 +7,7 @@ function exerciseSlide(exercise,position,active,media,finished) {
     <div class="slide-media ${active?'video-container':''}">${media}</div>
     <div class="slide-prescription">
       <button type="button" class="slide-rest" ${active?'data-rest-timer':''} aria-label="Iniciar descanso de ${rest} segundos" title="Iniciar descanso">${icon('timer')}</button>
-      <dl><div><dd>${plannedSetCount(exercise)}</dd><dt>Séries</dt></div><div><dd>${plannedRepCount(exercise)}${seconds?' s':''}</dd><dt>${seconds?'Duração':'Repetições'}</dt></div><div><dd>${rest} s</dd><dt>Descanso</dt></div></dl>
+      <dl><div><dd>${plannedSetCount(exercise)}</dd><dt>Séries</dt></div><div><dd>${esc(repTarget(exercise))}${seconds?' s':''}</dd><dt>${seconds?'Duração':'Repetições'}</dt></div><div><dd>${rest} s</dd><dt>Descanso</dt></div></dl>
       ${exercise.pausedForReview?'<p class="slide-coach-note">Exercício pausado. Converse com seu personal antes de realizar.</p>':''}
       ${exercise.coachAdjustment?`<p class="slide-coach-note">${esc(exercise.coachAdjustment)}</p>`:''}
       ${active && !exercise.pausedForReview?`<button type="button" class="slide-log-link" data-open-tools="sets">${icon('list-checks')} Registrar séries</button>`:''}

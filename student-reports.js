@@ -63,6 +63,7 @@ async function createStudentReport(student) {
   section('Sessões finalizadas',completions.map(({stamp,name})=>pdfText(new Date(stamp).toLocaleString('pt-BR')+' · '+name)));
   section('Séries registradas',studentExerciseLogs(student).flatMap(log=>[
     pdfLabel([formatDate(log.date),log.workoutName || workoutBy(log.workoutId)?.name,log.exercise].filter(Boolean).join(' · ')),
+    ...(log.repTarget?[pdfText('Meta da sessão: '+log.repTarget+' · descanso de '+log.restSeconds+' s')]:[]),
     pdfText((log.sets || []).map((set,i)=>
       `Série ${i+1} · ${set.reps!=='' && set.reps!=null?set.reps+' reps':'repetições não informadas'} · ${set.weight!=='' && set.weight!=null?set.weight+' kg':'carga não informada'} · ${set.done?'concluída':'não marcada'}`
     ).join('\n') || 'Sem séries registradas.')

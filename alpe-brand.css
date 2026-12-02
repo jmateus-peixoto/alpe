@@ -499,3 +499,8 @@ dialog.exercise-carousel[open] {
 .water-reminder label {display:block;margin-bottom:.35rem}
 .water-reminder input {font:inherit;color:var(--ink);background:var(--surface);padding:.5rem;border:1px solid var(--line);border-radius:6px}
 .water-reminder .intake-actions {margin-bottom:0}
+
+.preset-field {display:grid;gap:.35rem;min-width:0}
+.preset-field select {width:100%;max-width:100%}
+.session-presets {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.6rem;margin:.75rem 0}
+.session-presets label {font-size:.85rem}

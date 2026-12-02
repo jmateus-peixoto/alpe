@@ -31,6 +31,8 @@ Para colocar o serviço no ar em uma conta Cloudflare, autentique o Wrangler com
 
 ### Fichas e treinos
 
+No editor de treino, **Personalizar opções de prescrição** define as quantidades de séries, as repetições (fixas ou em faixa) e os descansos disponíveis nos seletores. Na biblioteca, as opções valem como padrão. Ao editar a ficha individual, o personal pode definir opções para aquele aluno. Em **Registrar séries**, o aluno parte da prescrição e pode ajustar a sessão e registrar a carga e as repetições realizadas. A escolha do aluno fica naquela sessão. O personal pode bloquear a alteração da quantidade de séries.
+
 No primeiro acesso, o aluno preenche a **Avaliação Padrão**, com 20 perguntas em cinco etapas. Em **Alunos → Modelos de anamnese**, o personal pode criar um modelo em branco, personalizar uma cópia ou escolher o padrão dos próximos acessos. No cadastro do aluno, também pode escolher um modelo individual. Anamneses já respondidas preservam as perguntas originais. No **Perfil**, o aluno pode rever e compartilhar as respostas e consultar a estimativa de água com base no último peso informado. Use dados fictícios na apresentação.
 
 Em **Perfil → Anamnese → Exportar anamnese em PDF**, o aluno pode baixar o documento ou escolher o WhatsApp no menu de compartilhamento do aparelho. No painel do personal, **Alunos → Histórico completo → Anamnese** permite exportar as respostas salvas nesse navegador. Para guardar um PDF recebido de outro aparelho, o personal usa **Anexar PDF recebido** nessa mesma ficha.
